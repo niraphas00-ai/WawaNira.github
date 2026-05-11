@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nirapa Srilerd | Logistics Student & AI Enthusiast</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#f6edff,#efe2ff,#f9f3ff);
+      color:#4b3b5f;
+      overflow-x:hidden;
+    }
+
+    /* ---------- HERO ---------- */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+    }
+
+    .hero-card{
+      width:100%;
+      max-width:1200px;
+      background:rgba(255,255,255,0.75);
+      backdrop-filter: blur(18px);
+      border-radius:35px;
+      box-shadow:0 10px 40px rgba(140,110,190,0.25);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+    }
+
+    .left{
+      padding:60px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .tag{
+      background:#d9b8ff;
+      width:max-content;
+      padding:10px 20px;
+      border-radius:30px;
+      color:#5b2c8d;
+      font-weight:600;
+      margin-bottom:25px;
+      box-shadow:0 4px 10px rgba(174,125,255,0.3);
+    }
+
+    h1{
+      font-size:55px;
+      line-height:1.1;
+      color:#5d2b8c;
+      margin-bottom:15px;
+    }
+
+    h1 span{
+      color:#b06eff;
+    }
+
+    .subtitle{
+      font-size:22px;
+      font-weight:500;
+      margin-bottom:25px;
+      color:#7b5d9d;
+    }
+
+    .description{
+      line-height:1.9;
+      font-size:16px;
+      margin-bottom:35px;
+      color:#5d5570;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:30px;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .primary{
+      background:#b06eff;
+      color:white;
+      box-shadow:0 8px 20px rgba(176,110,255,0.4);
+    }
+
+    .primary:hover{
+      transform:translateY(-4px);
+      background:#9c52f7;
+    }
+
+    .secondary{
+      background:white;
+      color:#7a4eb5;
+      border:2px solid #d9b8ff;
+    }
+
+    .secondary:hover{
+      transform:translateY(-4px);
+    }
+
+    .right{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(145deg,#d9b8ff,#f2e8ff);
+      padding:40px;
+    }
+
+    .profile-wrapper{
+      position:relative;
+    }
+
+    .circle{
+      width:420px;
+      height:420px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.5);
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      animation:float 5s ease-in-out infinite;
+    }
+
+    .profile-img{
+      width:350px;
+      height:350px;
+      object-fit:cover;
+      border-radius:50%;
+      position:relative;
+      z-index:2;
+      border:10px solid rgba(255,255,255,0.9);
+      box-shadow:0 15px 40px rgba(112,74,170,0.35);
+    }
+
+    @keyframes float{
+      0%{
+        transform:translate(-50%,-50%) translateY(0px);
+      }
+      50%{
+        transform:translate(-50%,-50%) translateY(-15px);
+      }
+      100%{
+        transform:translate(-50%,-50%) translateY(0px);
+      }
+    }
+
+    /* ---------- ACCORDION ---------- */
+
+    .section{
+      max-width:1100px;
+      margin:80px auto;
+      padding:0 20px;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      color:#6f3fa8;
+      margin-bottom:50px;
+    }
+
+    .accordion{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .accordion-item{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(180,130,255,0.15);
+      transition:0.3s;
+    }
+
+    .accordion-item:hover{
+      transform:translateY(-3px);
+    }
+
+    .accordion-header{
+      padding:25px 30px;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:20px;
+      font-weight:600;
+      color:#6f3fa8;
+    }
+
+    .accordion-header::after{
+      content:'+';
+      font-size:30px;
+      transition:0.3s;
+    }
+
+    .accordion-item.active .accordion-header::after{
+      transform:rotate(45deg);
+    }
+
+    .accordion-content{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.4s ease;
+      padding:0 30px;
+    }
+
+    .accordion-content-inner{
+      padding-bottom:30px;
+      line-height:1.9;
+      color:#5d5570;
+    }
+
+    ul{
+      margin-top:15px;
+      padding-left:20px;
+    }
+
+    li{
+      margin-bottom:10px;
+    }
+
+    /* ---------- CONTACT ---------- */
+
+    .contact{
+      background:linear-gradient(135deg,#b06eff,#d7b5ff);
+      color:white;
+      padding:70px 20px;
+      text-align:center;
+      border-radius:40px 40px 0 0;
+      margin-top:80px;
+    }
+
+    .contact h2{
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    .contact p{
+      margin-bottom:10px;
+      font-size:18px;
+    }
+
+    .footer{
+      text-align:center;
+      padding:20px;
+      background:#9b60e8;
+      color:white;
+      font-size:14px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+
+    @media(max-width:900px){
+
+      .hero-card{
+        grid-template-columns:1fr;
+      }
+
+      .left{
+        order:2;
+        padding:40px 30px;
+      }
+
+      .right{
+        order:1;
+        padding:50px 20px;
+      }
+
+      h1{
+        font-size:42px;
+      }
+
+      .profile-img{
+        width:260px;
+        height:260px;
+      }
+
+      .circle{
+        width:320px;
+        height:320px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-card">
+
+      <div class="left">
+
+        <div class="tag">
+          Logistics Student & AI Enthusiast
+        </div>
+
+        <h1>
+          Nirapa <span>Srilerd</span>
+        </h1>
+
+        <div class="subtitle">
+          “เด็กโลจิสติกส์ยุคใหม่ ที่ขับเคลื่อนด้วย AI และ Data”
+        </div>
+
+        <div class="description">
+          สวัสดีค่ะ ฉันชื่อ “วาวา” นักศึกษาด้านการจัดการโลจิสติกส์และการขนส่ง 
+          ที่มีความสนใจด้าน AI, Data Technology และ Digital Innovation 
+          พร้อมพัฒนาตัวเองสู่สายงาน Logistics & Supply Chain Management 
+          ในยุคใหม่อย่างมืออาชีพ
+        </div>
+
+        <div class="btn-group">
+          <button class="btn primary">Explore Portfolio</button>
+          <button class="btn secondary">Contact Me</button>
+        </div>
+
+      </div>
+
+      <div class="right">
+
+        <div class="profile-wrapper">
+
+          <div class="circle"></div>
+
+          <!-- เปลี่ยนชื่อรูปตามไฟล์ของคุณ -->
+          <img src="IMG_5624.png" class="profile-img">
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section class="section">
+
+    <h2 class="section-title">
+      Professional Profile
+    </h2>
+
+    <div class="accordion">
+
+      <!-- ITEM -->
+
+      <div class="accordion-item">
+
+        <div class="accordion-header">
+          About Me
+        </div>
+
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+
+            ปัจจุบันกำลังศึกษาระดับปริญญาตรี ชั้นปีที่ 3  
+            คณะการโลจิสติกส์และการคมนาคมขนส่ง  
+            สาขาการจัดการโลจิสติกส์และการขนส่ง  
+            สถาบันการจัดการปัญญาภิวัฒน์ (PIM)
+
+            <br><br>
+
+            เป็นคนที่ชอบเรียนรู้สิ่งใหม่ ๆ โดยเฉพาะด้าน AI, 
+            การวิเคราะห์ข้อมูล และการพัฒนาระบบการทำงานให้มีประสิทธิภาพมากขึ้น
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ITEM -->
+
+      <div class="accordion-item">
+
+        <div class="accordion-header">
+          Career Goal
+        </div>
+
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+
+            มุ่งพัฒนาตัวเองสู่สายงานด้าน Logistics & Supply Chain Management 
+            ที่ผสาน AI และ Data Technology 
+            เพื่อเพิ่มประสิทธิภาพในการวางแผน การขนส่ง 
+            และการจัดการข้อมูลในองค์กร
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ITEM -->
+
+      <div class="accordion-item">
+
+        <div class="accordion-header">
+          Logistics Skills
+        </div>
+
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+
+            <ul>
+              <li>การจัดการระบบขนส่ง (5 Modes of Transport)</li>
+              <li>การคำนวณต้นทุนโลจิสติกส์</li>
+              <li>Inventory & Warehouse Management</li>
+              <li>การวางแผนกระบวนการขนส่ง</li>
+              <li>Supply Chain Coordination</li>
+              <li>การวิเคราะห์ข้อมูลด้านโลจิสติกส์</li>
+              <li>การจัดทำเอกสารและรายงานโลจิสติกส์</li>
+            </ul>
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ITEM -->
+
+      <div class="accordion-item">
+
+        <div class="accordion-header">
+          จุดเด่นของฉัน
+        </div>
+
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+
+            <ul>
+              <li>ผสมผสานความคิดสร้างสรรค์เข้ากับเทคโนโลยี</li>
+              <li>มีความละเอียดรอบคอบในการทำงาน</li>
+              <li>ทำงานเป็นทีมได้ดี</li>
+              <li>พัฒนาทักษะ AI เพื่อสร้างผลงานจริง</li>
+              <li>มีแนวคิดแบบ Smart Logistics</li>
+            </ul>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact">
+
+    <h2>Contact Me</h2>
+
+    <p>📧 Wawanira@example.com</p>
+    <p>📱 062-XXX-XXXX</p>
+    <p>📍 Bangkok / Nonthaburi</p>
+    <p>💼 LinkedIn: your-linkedin</p>
+    <p>💻 Portfolio / GitHub: your-link</p>
+
+  </section>
+
+  <div class="footer">
+    © 2026 Nirapa Srilerd | Logistics & AI Portfolio
+  </div>
+
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    const accordionItems = document.querySelectorAll('.accordion-item');
+
+    accordionItems.forEach(item => {
+
+      const header = item.querySelector('.accordion-header');
+
+      header.addEventListener('click', () => {
+
+        item.classList.toggle('active');
+
+        const content = item.querySelector('.accordion-content');
+
+        if(content.style.maxHeight){
+          content.style.maxHeight = null;
+        }else{
+          content.style.maxHeight = content.scrollHeight + "px";
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
